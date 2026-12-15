@@ -18,13 +18,14 @@ use Smalot\PdfParser\PDFObject;
  * Parser locating the objects of an object stream at /First + their offset, as required by ISO 32000-1:2008 7.5.7:
  * "A conforming reader shall rely on the First entry in the stream dictionary to locate the first object".
  *
- * When white-space follows the offsets table, Smalot measures the offsets from the first
- * byte behind that white-space. Every object of the stream is lost if the writer (e.g. Spire.PDF) counted the
- * white-space in the offsets, and the Reader finds no Filespec.
+ * When white-space follows the offsets table, Smalot measures the offsets from the first byte behind that white-space.
+ * Every object of the stream is lost if the writer (e.g. Spire.PDF) counted the white-space in the offsets,
+ *  and the Reader finds no Filespec.
  *
- * The Reader only uses this parser when the parser of Smalot finds no Filespec. This class and that second attempt
- * can be removed once every supported version of smalot/pdfparser finds the Filespec of
- * tests/fixtures/pdf/facturx-objstm-leading-whitespace.pdf by itself.
+ * PdfInspector uses this parser when the parser of Smalot finds no Filespec.
+ *
+ * This class and that second attempt could be removed once every supported version of smalot/pdfparser
+ *  finds the Filespec of tests/fixtures/pdf/facturx-objstm-leading-whitespace.pdf by itself.
  *
  * @internal
  */

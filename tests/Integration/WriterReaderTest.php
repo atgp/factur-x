@@ -2,6 +2,7 @@
 
 namespace Atgp\FacturX\Tests\Integration;
 
+use Atgp\FacturX\Exceptions\Reader\EmbeddedFileNotReadableException;
 use Atgp\FacturX\Exceptions\Reader\FilespecNotFoundException;
 use Atgp\FacturX\Exceptions\Writer\InvalidAttachmentException;
 use Atgp\FacturX\Exceptions\Writer\InvalidRelationshipException;
@@ -162,10 +163,20 @@ class WriterReaderTest extends TestCase
         $reader->extractXML($facturxPdf, false, [Reader::ZUGFERD_FILENAME]);
     }
 
+    public function testReadThrowsEmbeddedFileNotReadableForBrokenEmbeddedFileReference(): void
+    {
+        $writer = new Writer();
+        $facturxPdf = $writer->generate(self::$blankPdf, self::$validXml, null, false);
+
+        $reader = new Reader();
+        $this->expectException(EmbeddedFileNotReadableException::class);
+        $reader->extractXML(PdfTamperer::breakEmbeddedFileReference($facturxPdf), false);
+    }
+
     public function testReadSkipsNonMatchingFilenames(): void
     {
         // Generate a PDF with an extra XML attachment (non-facturx filename) to cover the
-        // "filename does not match" continue branch in Reader::extractXML
+        // "filename does not match" continue branch of the Filespec lookup (PdfInspector::findEmbeddedFile)
         $extraXmlContent = '<?xml version="1.0" encoding="UTF-8"?><extra><data>test</data></extra>';
         $writer = new Writer();
         $facturxPdf = $writer->generate(self::$blankPdf, self::$validXml, null, false, [
