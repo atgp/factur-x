@@ -32,13 +32,8 @@ class Writer
         ProfileHandler::PROFILE_FACTURX_EN16931 => 'Factur-x_en16931.jpg',
         ProfileHandler::PROFILE_FACTURX_EXTENDED => 'Factur-x_extended.jpg',
     ];
-    public const XMP_CONFORMANCE_LEVELS = [
-        ProfileHandler::PROFILE_FACTURX_MINIMUM => 'MINIMUM',
-        ProfileHandler::PROFILE_FACTURX_BASICWL => 'BASIC WL',
-        ProfileHandler::PROFILE_FACTURX_BASIC => 'BASIC',
-        ProfileHandler::PROFILE_FACTURX_EN16931 => 'EN 16931',
-        ProfileHandler::PROFILE_FACTURX_EXTENDED => 'EXTENDED',
-    ];
+    // Alias kept for backward compatibility
+    public const XMP_CONFORMANCE_LEVELS = ProfileHandler::XMP_CONFORMANCE_LEVELS;
     public const XML_FILENAME = 'Factur-X_extension_schema.xmp';
     private const CREDIT_NOTE_TYPES = [
         '81', // Credit note related to goods or services

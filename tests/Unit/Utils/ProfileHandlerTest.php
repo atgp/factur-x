@@ -4,6 +4,7 @@ namespace Atgp\FacturX\Tests\Unit\Utils;
 
 use Atgp\FacturX\Utils\Exception\ProfileResolutionException;
 use Atgp\FacturX\Utils\ProfileHandler;
+use Atgp\FacturX\Writer;
 use PHPUnit\Framework\TestCase;
 
 class ProfileHandlerTest extends TestCase
@@ -106,6 +107,22 @@ class ProfileHandlerTest extends TestCase
     public function testHasReturnsFalseForInvalidProfile(): void
     {
         self::assertFalse(ProfileHandler::has('invalid'));
+    }
+
+    public function testXmpConformanceLevelsCoverFacturxProfiles(): void
+    {
+        self::assertSame([
+            'minimum' => 'MINIMUM',
+            'basicwl' => 'BASIC WL',
+            'basic' => 'BASIC',
+            'en16931' => 'EN 16931',
+            'extended' => 'EXTENDED',
+        ], ProfileHandler::XMP_CONFORMANCE_LEVELS);
+    }
+
+    public function testWriterXmpConformanceLevelsIsAliasOfProfileHandler(): void
+    {
+        self::assertSame(ProfileHandler::XMP_CONFORMANCE_LEVELS, Writer::XMP_CONFORMANCE_LEVELS);
     }
 
     private function createFacturXDocument(string $urn): \DOMDocument

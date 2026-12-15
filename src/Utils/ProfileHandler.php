@@ -23,6 +23,17 @@ class ProfileHandler
     ];
 
     /**
+     * Factur-X profile => XMP fx:ConformanceLevel value (Factur-X 1.10 §6.3.1).
+     */
+    public const XMP_CONFORMANCE_LEVELS = [
+        self::PROFILE_FACTURX_MINIMUM => 'MINIMUM',
+        self::PROFILE_FACTURX_BASICWL => 'BASIC WL',
+        self::PROFILE_FACTURX_BASIC => 'BASIC',
+        self::PROFILE_FACTURX_EN16931 => 'EN 16931',
+        self::PROFILE_FACTURX_EXTENDED => 'EXTENDED',
+    ];
+
+    /**
      * @throws ProfileResolutionException
      */
     public static function get(\DOMDocument $document): string
