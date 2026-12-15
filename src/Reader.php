@@ -14,6 +14,8 @@ use Atgp\FacturX\Exceptions\Reader\EmbeddedFileNotReadableException;
 use Atgp\FacturX\Exceptions\Reader\FilespecNotFoundException;
 use Atgp\FacturX\Exceptions\Reader\InvalidXmlException;
 use Atgp\FacturX\Exceptions\Reader\ReaderExceptionInterface;
+use Atgp\FacturX\Exceptions\XmpValidator\XmpValidationFailureException;
+use Atgp\FacturX\Utils\PdfInspector;
 use Smalot\PdfParser\PDFObject;
 
 class Reader
@@ -32,12 +34,15 @@ class Reader
      * @param string   $pdfBinary        content of the PDF invoice
      * @param bool     $validateXsd      validates Factur-X XML against official XSD and throws exception if validation failed
      * @param string[] $allowedFilenames by default searchs zugferd and factur-x filenames
+     * @param bool     $validateXmp      validates Factur-X XMP metadata (see XmpValidator) and throws exception on fatal errors (warnings are ignored).
+     *                                   Legacy ZUGFeRD 1.0 / 2.0 PDF (zugferd-invoice.xml) always fail this validation.
      *
      * @throws ReaderExceptionInterface
+     * @throws XmpValidationFailureException
      * @throws ExceptionInterface
      * @return string
      */
-    public function extractXML(string $pdfBinary, bool $validateXsd = true, array $allowedFilenames = self::ALLOWED_FILENAMES): string
+    public function extractXML(string $pdfBinary, bool $validateXsd = true, array $allowedFilenames = self::ALLOWED_FILENAMES, bool $validateXmp = false): string
     {
         try {
             $parser = new \Smalot\PdfParser\Parser($this->smalotPdfParserCfg, $this->smalotPdfParserConfig);
@@ -77,6 +82,14 @@ class Reader
         if ($validateXsd) {
             $validator = new XsdValidator();
             $validator->validateWithException($xml);
+        }
+
+        if ($validateXmp) {
+            // Separate parse on purpose: the extraction flow above stays untouched when XMP validation is disabled
+            $xmpValidator = new XmpValidator();
+            $xmpValidator->validateInspectorWithException(
+                new PdfInspector($pdfBinary, $this->smalotPdfParserCfg, $this->smalotPdfParserConfig)
+            );
         }
 
         return $xml;

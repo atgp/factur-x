@@ -12,3 +12,4 @@ phpunit.xml
 # Claude Code file/folder
 CLAUDE.md
 .claude
+/docs
