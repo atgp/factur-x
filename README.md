@@ -128,11 +128,15 @@ This project is licensed under MIT License
 Changelog
 ---------
 
-- v3.5.0 : unreleased
+- v3.6.0 : unreleased
    - (validator) Add standalone `XmpValidator` to validate Factur-X XMP metadata (Factur-X 1.10 BR-HYBRID-03 to 10 and 13 to 15, hybrid code lists, fatal errors and warnings) with cross-checks against the embedded file ; legacy ZUGFeRD 1.0 / 2.0 XMP is reported as unsupported
    - (reader) Add opt-in `$validateXmp` option to `Reader::extractXML()` (disabled by default, extraction flow unchanged ; the PDF is parsed a second time when enabled)
    - (utils) Add `PdfInspector` (XMP metadata of the current revision catalog, embedded file access) and `XmlLoader` ; move XMP conformance levels to `ProfileHandler` (`Writer::XMP_CONFORMANCE_LEVELS` kept as an alias)
    - (doc) Detail standalone usage of `XsdValidator` and `XmpValidator` ; fix syntax error in the `XsdValidator` example
+- v3.5.1 : 2026-11-24
+  - (reader) Fix Filespec not found on PDF whose object stream offsets count the white-space following the offsets table
+- v3.5.0 : 2026-08-18
+   - Upgrade XSD Schemas to 1.09
 - v3.4.1 : 2026-07-15
    - Fix typo in Fdpi `OuputCondition`
 - v3.4.0 : 2026-07-06
