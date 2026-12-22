@@ -81,6 +81,15 @@ class ProfileHandlerTest extends TestCase
         ProfileHandler::get($document);
     }
 
+    public function testGetThrowsExceptionForIdWithoutColon(): void
+    {
+        $document = $this->createFacturXDocument('foo');
+
+        $this->expectException(ProfileResolutionException::class);
+        $this->expectExceptionMessage('Invalid Factur-X URN : foo');
+        ProfileHandler::get($document);
+    }
+
     /**
      * @dataProvider allProfilesProvider
      */
