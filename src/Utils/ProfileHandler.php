@@ -49,7 +49,7 @@ class ProfileHandler
         $doc_id_exploded = explode(':', $doc_id);
         $profile = end($doc_id_exploded);
         if (!static::has(strtolower($profile))) {
-            $profile = $doc_id_exploded[count($doc_id_exploded) - 2];
+            $profile = $doc_id_exploded[count($doc_id_exploded) - 2] ?? '';
         }
         if (!static::has(strtolower($profile))) {
             throw new ProfileResolutionException('Invalid Factur-X URN : '.$doc_id);
