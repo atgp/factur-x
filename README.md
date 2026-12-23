@@ -110,7 +110,7 @@ This project is licensed under MIT License
 Changelog
 ---------
 
-- v3.6.0 : unreleased
+- v3.6.0 : 2026-12-23
   - (validator) Add `XmpValidator` to validate Factur-X XMP metadata (Factur-X 1.10 BR-HYBRID-03 to 10 and 13 to 15)
   - (reader) Add opt-in `$validateXmp` option to `Reader::extractXML()` (disabled by default)
   - (reader) Throw `EmbeddedFileNotReadableException` instead of `FilespecNotFoundException` when the embedded file is found but not readable or empty
